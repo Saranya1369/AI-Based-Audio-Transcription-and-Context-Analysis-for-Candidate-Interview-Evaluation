@@ -1,0 +1,355 @@
+body{
+  margin: 0%;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, rgba(213, 240, 249, 0.4), rgba(255, 255, 255, 0.8));
+}
+.header{
+  height: 10%;
+  width: 100%;
+  background-color: rgba(213, 240, 249, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+.main{
+  height: 82%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.img{
+  height: 30px;
+  width: 30px;
+  float: left;
+  margin: 20px;
+  margin-top: 42px;
+  margin-right: 5px;
+}
+.headtext{
+  color: rgb(36, 195, 248);
+  padding-top: 18px;
+}
+.headbut{
+  padding: 5px 10px;
+  font-size: larger;
+  border-radius: 5px;
+  color: aliceblue;
+  background-color: rgb(66, 66, 234);
+  font-weight: bold;
+  box-shadow: 3px 3px 10px white;
+  margin-right: 50px;
+  text-decoration: none;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.outermain{
+  height: 90%;
+  width: 90%;
+  background-color: aliceblue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+  border-radius: 10px;
+}
+.c1{
+  height: 75%;
+  width: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.c2{
+  height: 55%;
+  width: 90%;
+  background-color: rgb(224, 250, 255);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.child2{
+  height: 90%;
+  width: 30%;
+  background-color:rgb(247, 247, 214);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.child3{
+  height: 90%;
+  width: 30%;
+  background-color:rgb(230, 230, 253);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.child4{
+  height: 90%;
+  width: 30%;
+  background-color: rgb(228, 253, 234);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.c1name{
+  font-size: x-large;
+  font-weight: bold;
+}
+.c1but{
+  height: 30px;
+  width: 90%;
+  padding-left: 25px;
+  border-radius: 5px;
+  background-color: rgb(189, 244, 189);
+  font-size: larger;
+  font-weight: bold;
+  color: black;
+}
+.c2but{
+  height: 30px;
+  width: 90%;
+  border-radius: 5px;
+  font-size: larger;
+  font-weight: bold;
+  color: black;
+  background-color: rgb(244, 244, 174);
+}
+.c3but{
+  height: 30px;
+  width: 90%;
+  border-radius: 5px;
+  font-size: larger;
+  font-weight: bold;
+  color: black;
+  background-color: rgb(206, 206, 250);
+}
+.c4but{
+  height: 30px;
+  width: 90%;
+
+  border-radius: 5px;
+  font-size: larger;
+  font-weight: bold;
+  color: black;
+  background-color: rgb(155, 210, 165);
+}
+
+
+.footer{
+  height: 5%;
+  width: 100%;
+  background-color: aliceblue;
+}
+.foot{
+  font-size: larger;
+  font-weight: bold;
+}
+.ic1{
+  height: 60%;
+  width: 40%;
+  background-color: rgb(217, 250, 217);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+.ic2{
+  height: 60%;
+  width: 40%;
+  background-color: rgb(197, 227, 250);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+.imgin{
+  float: left;
+}
+.addint{
+  height: 40%;
+  width: 50%;
+  border-radius: 5px;
+  background-color: rgba(74, 164, 129);
+  font-size: larger;
+  font-weight: bold;
+  margin-left: 10px;
+  color: black;
+  padding-top: 15px;
+}
+.viewint{
+  height: 40%;
+  width: 50%;
+  border-radius: 5px;
+  background-color: rgba(118, 192, 249);
+  font-size: larger;
+  font-weight: bold;
+  margin-left: 10px;
+  color: black;
+  padding-top: 15px;
+}
+#c12bun{
+  font-size: medium;
+}
+.addheader{
+  height: 50px;
+  width: 100px;
+}
+
+.section form {
+  margin: 20px 0;
+}
+
+.section form input[type="text"] {
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.section table th, .section table td {
+  padding: 8px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.section table th {
+  background-color: #f2f2f2;
+}
+
+.container {
+  position: relative;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  margin-top: 20px;
+}
+
+.back-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 10px 20px;
+  background-color: rgb(66, 66, 234);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.back-btn:hover {
+  background-color: rgb(50, 50, 200);
+}
+
+.container h2 {
+  color: rgb(36, 195, 248);
+  text-align: center;
+  margin-bottom: 30px;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-size: 2em;
+}
+
+.container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: white;
+}
+
+/* Wrapper that provides background and horizontal scrolling for wide tables */
+.table-wrapper {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.06);
+  overflow-x: auto;
+}
+
+.table-wrapper table {
+  background: transparent; /* let wrapper background show through */
+}
+
+/* Projects column (7th) wider for interviewer dashboard */
+.table-wrapper table th:nth-child(7),
+.table-wrapper table td:nth-child(7),
+.container table th:nth-child(7),
+.container table td:nth-child(7) {
+  width: 360px; /* preferred width for Projects column */
+  min-width: 220px;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Make the 'Overall Assessment' column wider (12th column in candidate table)
+   and allow wrapping within the cell so long text stays readable */
+.table-wrapper table th:nth-child(12),
+.table-wrapper table td:nth-child(12),
+.container table th:nth-child(12),
+.container table td:nth-child(12) {
+  width: 360px; /* preferred column width */
+  min-width: 200px;
+  max-width: 800px;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.container table th, .container table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.container table th {
+  background-color: rgb(213, 240, 249);
+  color: rgb(36, 195, 248);
+  font-weight: bold;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.container table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.container table tbody tr:hover {
+  background-color: #e3f2fd;
+}
+
+.delete-btn {
+  color: red;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 10px;
+  border: 1px solid red;
+  border-radius: 3px;
+  background-color: #ffebee;
+}
+
+.delete-btn:hover {
+  background-color: #ffcdd2;
+}

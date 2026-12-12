@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admindash.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Candidate Profiles</h2>
+        
+        <!-- Search Form -->
+        {% if mode == 'search' or not mode %}
+        <form method="GET" action="/candidateadd" style="margin-bottom: 20px;">
+            <input type="hidden" name="mode" value="{{ mode }}">
+            <label for="search">Search by Name:</label>
+            <input type="text" id="search" name="search" value="{{ search_query }}" placeholder="Enter candidate name">
+            <button type="submit">Search</button>
+            {% if search_query %}
+                <a href="/candidateadd?mode={{ mode }}">Clear Search</a>
+            {% endif %}
+        </form>
+        {% endif %}
+        
+        <!-- Mode Navigation -->
+        <div style="margin-bottom: 20px;">
+            <a href="/candidateadd" style="margin-right: 10px;">View All</a>
+            <a href="/candidateadd?mode=search" style="margin-right: 10px;">Search Mode</a>
+            <a href="/candidateadd?mode=delete" style="color: red;">Delete Mode</a>
+        </div>
+        
+        <div class="table-wrapper">
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Place</th>
+                <th>Work Experience</th>
+                <th>Education</th>
+                <th>Skills</th>
+                <th>Projects</th>
+                <th>Communication Skills</th>
+                <th>Technical Skills</th>
+                <th>Strengths</th>
+                <th>Weaknesses</th>
+                <th>Overall Assessment</th>
+                <th>Recommendation</th>
+                <th>Download Report</th>
+                {% if mode == 'delete' %}
+                <th>Actions</th>
+                {% endif %}
+            </tr>
+            {% for candidate in candidates %}
+            <tr>
+                <td>{{ candidate[0] }}</td>
+                <td>{{ candidate[1] }}</td>
+                <td>{{ candidate[2] }}</td>
+                <td>{{ candidate[3] }}</td>
+                <td>{{ candidate[6] }}</td>
+                <td>{{ candidate[7] }}</td>
+                <td>{{ candidate[8] }}</td>
+                <td>{{ candidate[4] }}</td>
+                <td>{{ candidate[5] }}</td>
+                <td>{{ candidate[9] }}</td>
+                <td>{{ candidate[10] }}</td>
+                <td>{{ candidate[11] }}</td>
+                <td>{{ candidate[12] }}</td>
+                <td><a href="{{ url_for('candidate.download_pdf', candidate_id=candidate[0]) }}" target="_blank">Download PDF</a></td>
+                {% if mode == 'delete' %}
+                <td><a href="/delete_candidate/{{ candidate[0] }}" class="delete-btn" onclick="return confirm('Are you sure you want to delete this candidate?')">Delete</a></td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        
+        <a href="/admindash" class="back-btn">Back to Dashboard</a>
+    </div>
+</body>
+</html>

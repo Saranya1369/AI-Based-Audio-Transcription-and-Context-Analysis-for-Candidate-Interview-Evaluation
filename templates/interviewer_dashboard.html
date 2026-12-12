@@ -1,0 +1,170 @@
+<html>
+  <head>
+    <title>Interviewer Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admindash.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+    <style>
+      .logout{
+        padding: 5px 10px;
+        font-size: larger;
+        border-radius: 5px;
+        color: aliceblue;
+        background-color: rgb(66, 66, 234);
+        font-weight: bold;
+        box-shadow: 3px 3px 10px white;
+        margin-right: 50px;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      }
+      .header-section {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #ddd;
+      }
+      .profile-pic {
+        cursor: pointer;
+        height: 60px;
+        width: 60px;
+        border-radius: 50%;
+      }
+      .profile-pic {
+        cursor: pointer;
+        height: 40px;
+        width: 40px;
+        border-radius: 50%;
+      }
+      .details-dropdown {
+        display: none;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        margin: 10px 0;
+        background-color: #f0f8ff;
+      }
+      .details-dropdown.show {
+        display: block;
+      }
+      .details-dropdown p {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .profile-text {
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 20px;
+        color: rgb(66, 66, 234);
+        user-select: none;
+
+      }
+      .clear-btn {
+        padding: 5px 10px;
+        font-size: larger;
+        border-radius: 5px;
+        color: aliceblue;
+        background-color: rgb(66, 66, 234);
+        font-weight: bold;
+        box-shadow: 3px 3px 10px white;
+        text-decoration: none;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin-left: 8px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header-section">
+        <div>
+          <h1>Welcome, {{ interviewer.name }}</h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px;">
+          <img src="{{ url_for('static', filename='css/adminpic.png') }}" alt="Profile" class="profile-pic" id="profilePic" title="Click to view details">
+          <span class="profile-text" id="profileText" title="Click to view details">Profile</span>
+          <a href="/interviewer_logout" class="logout">Logout</a>
+        </div>
+      </div>
+
+      <div class="details-dropdown" id="detailsDropdown">
+        <p><strong>Email:</strong> {{ interviewer.email }}</p>
+        <p><strong>Department:</strong> {{ interviewer.department }}</p>
+        <p><strong>Experience:</strong> {{ interviewer.experience }}</p>
+        <p><strong>Specialization:</strong> {{ interviewer.specialization }}</p>
+        <p><strong>Status:</strong> {{ interviewer.status }}</p>
+      </div>
+
+        <h2>Candidates</h2>
+
+        <div class="search-container">
+          <form method="GET" action="">
+            <input type="text" id="searchInput" name="search" class="search-input" placeholder="Search candidates by name" value="{{ search_query }}">
+            <button class="search-btn" type="submit">Search</button>
+            {% if search_query %}
+              <a href="/interviewer_dashboard/{{ interviewer.id }}" class="clear-btn">Clear</a>
+            {% endif %}
+          </form>
+        </div>
+
+        {% if candidates %}
+        <div class="table-wrapper">
+        <table class="interviewers-table" id="candidatesTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Place</th>
+              <th>Work Experience</th>
+              <th>Education</th>
+              <th>Skills</th>
+              <th>Projects</th>
+              <th>Communication Skills</th>
+              <th>Technical Skills</th>
+              <th>Strengths</th>
+              <th>Weaknesses</th>
+              <th>Overall Assessment</th>
+              <th>Recommendation</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in candidates %}
+            <tr>
+              <td>{{ c[0] }}</td>
+              <td>{{ c[1] }}</td>
+              <td>{{ c[2] }}</td>
+              <td>{{ c[3] }}</td>
+              <td>{{ c[6] }}</td>
+              <td>{{ c[7] }}</td>
+              <td>{{ c[8] }}</td>
+              <td>{{ c[4] }}</td>
+              <td>{{ c[5] }}</td>
+              <td>{{ c[9] }}</td>
+              <td>{{ c[10] }}</td>
+              <td>{{ c[11] }}</td>
+              <td>{{ c[12] }}</td>
+              <td><a href="{{ url_for('candidate.download_pdf', candidate_id=c[0]) }}" target="_blank">PDF</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        {% else %}
+          <div class="no-data">
+            <h3>No candidates found.</h3>
+          </div>
+        {% endif %}
+    </div>
+
+    <script>
+      const toggleDropdown = function() {
+        const dropdown = document.getElementById('detailsDropdown');
+        dropdown.classList.toggle('show');
+      };
+      document.getElementById('profilePic').addEventListener('click', toggleDropdown);
+      document.getElementById('profileText').addEventListener('click', toggleDropdown);
+    </script>
+  </body>
+</html>

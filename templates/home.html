@@ -1,0 +1,19 @@
+<html>
+  <head>
+    <title>Landing page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+  </head>
+  <body>
+    <div class="overlay">
+      <div class="header">
+        <a href="{{ url_for('main.adminlogin') }}" class="buttonlog">Admin Login</a>
+        <a href="{{ url_for('main.interlogin') }}" class="buttonlog">Interviewer Login</a>
+      </div>
+      <div class="main">
+        <h1>AI-Based <span>Audio Transcription and Context Analysis</span> for Candidate Interview Evaluation</h1>
+        <p class="des">An AI-based system that transcribes interview audio and analyzes contextual information to support consistent multi-round interview evaluation. It enables secure storage and easy review of candidate interview history across different interview rounds.</p>
+      </div>
+    </div>
+  </body>
+</html>

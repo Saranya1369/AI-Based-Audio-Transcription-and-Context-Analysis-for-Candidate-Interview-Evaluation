@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Upload</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminlogin.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+    <style>
+        body{
+            width:100%;
+            height: 90vh;
+            background-image: url("static/css/handshak.png");
+        }
+        .container{
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 20px;
+            background: rgba(255,255,255,0.85);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload Audio File</h2>
+        {% if message %}
+        <p>{{ message }}</p>
+        {% if download_link %}
+        <a href="{{ download_link }}">Download Report</a>
+        {% endif %}
+        {% endif %}
+        <form id="audioForm" action="/process_audio" method="post" enctype="multipart/form-data">
+            <label for="audio">Select Audio File:</label>
+            <input type="file" name="audio" accept="audio/*" required>
+            <button id="submitBtn" type="submit">Upload and Process</button>
+        </form>
+        <div id="processingMessage" style="display:none; margin-top:12px; font-weight:bold; color:#1E88E5;">Audio processing...</div>
+        <a href="/admindash">Back to Dashboard</a>
+    </div>
+        <script>
+            (function(){
+                const form = document.getElementById('audioForm');
+                const msg = document.getElementById('processingMessage');
+                const btn = document.getElementById('submitBtn');
+                if(form){
+                    form.addEventListener('submit', function(){
+                        // show processing message and disable submit to avoid double uploads
+                        if(msg) msg.style.display = 'block';
+                        if(btn) btn.disabled = true;
+                    });
+                }
+            })();
+        </script>
+</body>
+</html>

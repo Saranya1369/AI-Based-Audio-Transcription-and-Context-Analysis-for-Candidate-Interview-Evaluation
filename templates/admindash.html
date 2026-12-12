@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admindash.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div style="display:flex;align-items:center;">
+    <img src="{{ url_for('static', filename='css/adminpic.png') }}" class="img">
+    <h2 class="headtext">
+      Admin {{using}} - AI Based Candidate Interview Evaluation System
+    </h2>
+  </div>
+  <a href="{{ url_for('main.adminlogin') }}" class="headbut">Logout</a>
+</div>
+
+<!--DASHBOARD-->
+<div id="dashboard" class="main">
+  <div class="outermain">
+
+    <!-- ROW 1 -->
+    <div class="c1">
+
+      <div class="child2">
+        <img src="{{ url_for('static', filename='css/micimg.png') }}" height="100px" width="100px" alt="">
+        <p class="c1name">Upload Audio</p>
+        <a href="/audioadd" class="c2but" align="center">Add Audio</a>
+      </div>
+
+      <div class="child3">
+        <img src="{{ url_for('static', filename='css/usersearch.png') }}" height="100px" width="100px" alt="">
+        <p class="c1name">Find Candidate</p>
+        <a href="/candidateadd?mode=search" class="c3but" align="center">Search Candidate</a>
+      </div>
+
+      <div class="child4">
+        <img src="{{ url_for('static', filename='css/userdel.png') }}" height="100px" width="100px" alt="">
+        <p class="c1name">Remove Candidate</p>
+        <a href="/candidateadd?mode=delete" class="c4but" align="center">Delete Candidate</a>
+      </div>
+    </div>
+
+ 
+    <!-- ROW 2 -->
+    <div class="c2">
+      <div class="ic1">
+        <img src="{{ url_for('static', filename='css/perimg.png') }}" alt="" class="imgin" height="100px" width="100px">
+        <a href="/add_interviewer" class="addint" align="center">Add Interviewer</a>
+      </div>
+      <div class="ic2">
+        <img src="{{ url_for('static', filename='css/usersearch.png') }}" alt="" class="imgin" height="100px" width="100px">
+        <a href="/view_interviewers" class="viewint" align="center">View Interviewer</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="foot" align="center">
+    © 2025 AI Candidate Evaluation System. All rights reserved.
+  </p>
+</div>
+
+</body>
+</html>

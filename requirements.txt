@@ -1,0 +1,11 @@
+Flask
+mysql-connector-python
+speechrecognition
+pydub
+reportlab
+transformers
+torch
+python-dotenv
+requests
+google-generativeai
+openai

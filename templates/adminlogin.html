@@ -1,0 +1,23 @@
+<html>
+  <head>
+    <title>Admin Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adminlogin.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='css/favicon.png') }}">
+  </head>
+  <body style="height: 100vh;">
+    <div class="body">
+      <div class="header">
+        <a href="{{ url_for('main.home') }}" class="back">← Back</a>
+      </div>
+      <div class="outermain">
+      <div class="main">
+        <h1 style="color: #FFFFFF; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Admin Login</h1>
+        <form action="/submit" method="POST">
+          <input type="text" class="inputicon" name="user" placeholder="Admin Email" id="user" required><br>
+          <input type="password" name="password" placeholder="Password" class="passicon" id="user" required>
+          <button class="login">Login</button>
+        </form>
+      </div></div>
+    </div>
+  </body>
+</html>
